@@ -2,121 +2,157 @@ import { useMemo, useState } from 'react';
 import { SITE_DATA } from '../data/siteData';
 
 export default function MenuSection() {
+  const [showFullMenu, setShowFullMenu] = useState(false);
   const [activeCat, setActiveCat] = useState('all');
   const [query, setQuery] = useState('');
 
-  const trimmedQuery = query.trim().toLowerCase();
+  const trimmed = query.trim().toLowerCase();
 
-  const visibleCategories = useMemo(() => {
+  const filteredCategories = useMemo(() => {
     const base =
       activeCat === 'all'
         ? SITE_DATA.menuCategories
         : SITE_DATA.menuCategories.filter((c) => c.id === activeCat);
 
-    if (!trimmedQuery) return base;
+    if (!trimmed) return base;
 
     return base
       .map((cat) => ({
         ...cat,
-        items: cat.items.filter((item) =>
-          item.name.toLowerCase().includes(trimmedQuery)
-        ),
+        items: cat.items.filter((i) => i.name.toLowerCase().includes(trimmed)),
       }))
       .filter((cat) => cat.items.length > 0);
-  }, [activeCat, trimmedQuery]);
+  }, [activeCat, trimmed]);
 
-  const totalMatches = visibleCategories.reduce(
-    (sum, cat) => sum + cat.items.length,
-    0
-  );
-
-  const isSingleView = activeCat !== 'all' || visibleCategories.length === 1;
+  const totalMatches = filteredCategories.reduce((acc, c) => acc + c.items.length, 0);
 
   return (
-    <section id="menu" className="section band-white" aria-labelledby="menu-heading">
+    <section id="menu" className="section menu-section" aria-labelledby="menu-heading">
       <div className="container">
-        <div className="menu-header-bar">
-          <div>
+        <div className="menu-intro-grid">
+          <div className="menu-intro-copy">
+            <p className="eyebrow">Signature Menu</p>
             <h2 id="menu-heading" className="section-title">
-              Cafe Menu
+              Crafted fresh, 100% vegetarian.
             </h2>
-            <p className="block-sub">
-              100% vegetarian food, fresh coffee, thick shakes &amp; late-night favorites.
+            <p className="body-lead">
+              From cold coffees and thick shakes to pizzas, grilled sandwiches, and
+              late-night Maggi — every dish is prepared with Amul cheese &amp; butter.
             </p>
+            <div className="menu-badges-row">
+              {SITE_DATA.menuBadges.map((badge) => (
+                <span key={badge} className="soft-tag">
+                  {badge}
+                </span>
+              ))}
+            </div>
           </div>
-          <label className="menu-search" aria-label="Search menu items">
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search pizza, coffee, maggi..."
+
+          <div className="menu-intro-media">
+            <img
+              src={SITE_DATA.media.vegSpread}
+              alt="Fresh vegetarian Margherita pizza, golden French fries, and iced cold coffee on a wooden cafe table"
+              className="menu-feature-photo"
+              loading="lazy"
+              decoding="async"
+              width="960"
+              height="720"
             />
-          </label>
+          </div>
         </div>
 
-        <div className="badge-strip" role="list" aria-label="Menu highlights">
-          {SITE_DATA.menuBadges.map((badge) => (
-            <span key={badge} className="info-badge" role="listitem">
-              {badge}
-            </span>
+        <div className="sig-grid">
+          {SITE_DATA.signatureMenu.map((group) => (
+            <article key={group.category} className="sig-card">
+              <h3>{group.category}</h3>
+              <p className="sig-desc">{group.description}</p>
+              <ul className="sig-list">
+                {group.items.map((item) => (
+                  <li key={item.name}>
+                    <span>{item.name}</span>
+                    <strong>₹{item.price}</strong>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
 
-        <div className="menu-tabs" role="tablist" aria-label="Menu categories">
+        <div className="menu-toggle-bar">
           <button
             type="button"
-            role="tab"
-            aria-selected={activeCat === 'all'}
-            className={activeCat === 'all' ? 'tab-btn active' : 'tab-btn'}
-            onClick={() => setActiveCat('all')}
+            className="btn btn-dark"
+            aria-expanded={showFullMenu}
+            onClick={() => setShowFullMenu((prev) => !prev)}
           >
-            All Items
+            {showFullMenu ? 'Hide Full Menu' : 'Browse Full Menu (15 Categories)'}
           </button>
-          {SITE_DATA.menuCategories.map((cat) => (
-            <button
-              key={cat.id}
-              type="tab"
-              role="tab"
-              aria-selected={activeCat === cat.id}
-              className={activeCat === cat.id ? 'tab-btn active' : 'tab-btn'}
-              onClick={() => setActiveCat(cat.id)}
-            >
-              {cat.name}
-            </button>
-          ))}
+          <p className="menu-small-note">
+            Havmor Ice Cream &amp; Cakes · Festival Farali Specials Available
+          </p>
         </div>
 
-        {totalMatches === 0 ? (
-          <p className="menu-empty">
-            No items matched “{query}”. Try clearing the search or choosing another category.
-          </p>
-        ) : (
-          <div className={isSingleView ? 'menu-single' : 'menu-masonry'}>
-            {visibleCategories.map((cat) => (
-              <article key={cat.id} className="menu-card">
-                <header className="menu-card-head">
-                  <h3>{cat.name}</h3>
-                  <span className="menu-count">{cat.items.length}</span>
-                </header>
-                <ul className="price-list">
-                  {cat.items.map((item) => (
-                    <li key={item.name} className="price-row">
-                      <span className="item-name">{item.name}</span>
-                      <span className="price-dots" aria-hidden="true" />
-                      <span className="item-price">₹{item.price}</span>
-                    </li>
-                  ))}
-                </ul>
-                {cat.note && <p className="group-note">{cat.note}</p>}
-              </article>
-            ))}
+        {showFullMenu && (
+          <div className="full-menu-panel">
+            <div className="full-menu-toolbar">
+              <div className="menu-tabs" role="tablist" aria-label="Menu categories">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCat === 'all'}
+                  className={activeCat === 'all' ? 'pill-tab active' : 'pill-tab'}
+                  onClick={() => setActiveCat('all')}
+                >
+                  All
+                </button>
+                {SITE_DATA.menuCategories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeCat === cat.id}
+                    className={activeCat === cat.id ? 'pill-tab active' : 'pill-tab'}
+                    onClick={() => setActiveCat(cat.id)}
+                  >
+                    {cat.name}
+                  </button>
+                ))}
+              </div>
+              <input
+                type="search"
+                className="menu-search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search any dish..."
+                aria-label="Search full menu"
+              />
+            </div>
+
+            {totalMatches === 0 ? (
+              <p className="menu-empty">No dishes matched “{query}”.</p>
+            ) : (
+              <div className={activeCat !== 'all' || filteredCategories.length === 1 ? 'full-menu-single' : 'full-menu-masonry'}>
+                {filteredCategories.map((cat) => (
+                  <div key={cat.id} className="full-cat">
+                    <div className="full-cat-head">
+                      <h4>{cat.name}</h4>
+                      <span>{cat.items.length}</span>
+                    </div>
+                    <ul>
+                      {cat.items.map((item) => (
+                        <li key={item.name}>
+                          <span>{item.name}</span>
+                          <span className="dots" aria-hidden="true" />
+                          <strong>₹{item.price}</strong>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
-
-        <div className="menu-footer-note">
-          <strong>Also Available:</strong> Havmor Ice Cream &amp; Ice Cream Cakes · Seasonal
-          Farali items during festivals · All dishes prepared with Amul cheese &amp; butter.
-        </div>
       </div>
     </section>
   );

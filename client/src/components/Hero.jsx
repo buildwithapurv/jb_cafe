@@ -4,68 +4,50 @@ export default function Hero() {
   return (
     <section id="top" className="hero">
       <div className="container hero-grid">
-        <div className="hero-left">
-          <p className="hero-kicker">BHAVNAGAR&apos;S 1ST · 360° CRICKET BOX &amp; CAFE</p>
+        <div className="hero-content">
+          <p className="hero-eyebrow">Budhel Bypass · Bhavnagar</p>
           <h1 className="hero-title">
-            PLAY LATE.
+            Good coffee.
             <br />
-            <span className="hero-accent">EAT WELL.</span>
+            Late-night cricket.
+            <br />
+            <em>Better company.</em>
           </h1>
-          <p className="hero-lead">
-            Box cricket, pickleball, volleyball, pool table, rooftop &amp; garden
-            seating, children&apos;s play area, and a 100% vegetarian late-night
-            cafe on Budhel Bypass.
+          <p className="hero-desc">
+            Bhavnagar&apos;s first 360° floodlit cricket box &amp; 100% vegetarian
+            cafe — a warm evening hangout with garden and rooftop seating, games
+            for every group, and space for kids to play.
           </p>
 
-          <div className="hero-actions">
-            <a href="#inquire" className="btn btn-crimson">
-              Book Turf / Table
+          <div className="hero-cta-row">
+            <a href="#menu" className="btn btn-dark">
+              Explore Menu
             </a>
-            <a href="#menu" className="btn btn-navy-outline">
-              See Full Menu
+            <a href="#inquire" className="btn btn-soft">
+              Reserve a Slot
             </a>
           </div>
 
-          <p className="hero-address-line">
-            {SITE_DATA.address.line1} · {SITE_DATA.address.line2}
-          </p>
-        </div>
-
-        <aside className="logo-board" aria-label="JB Pavilion & Cafe official emblem and summary">
-          <div className="logo-frame">
-            <img
-              src={SITE_DATA.logo}
-              alt="JB Pavilion — Bhavnagar 1st 360° Cricket Box & Cafe official logo"
-              className="official-logo"
-              width="640"
-              height="270"
-            />
-          </div>
-
-          <div className="scoreboard-grid">
-            {SITE_DATA.scoreboard.map((item) => (
-              <div key={item.label} className="board-cell">
-                <span className="board-label">{item.label}</span>
-                <strong className="board-value">{item.value}</strong>
-              </div>
-            ))}
-          </div>
-
-          <div className="scoreboard-foot">
-            <span>DIRECT LINE · GOOGLE PAY ACCEPTED</span>
+          <div className="hero-meta">
+            <span>{SITE_DATA.hours.short}</span>
+            <span className="dot" aria-hidden="true">•</span>
             <a href={SITE_DATA.contact.phoneHref}>{SITE_DATA.contact.phoneDisplay}</a>
           </div>
-        </aside>
-      </div>
+        </div>
 
-      <div className="ticker-strip" aria-label="Activities at JB Pavilion">
-        <div className="container ticker-inner">
-          {SITE_DATA.activities.map((item, idx) => (
-            <span key={item} className="ticker-item">
-              {idx > 0 && <span className="ticker-sep" aria-hidden="true">/</span>}
-              {item}
-            </span>
-          ))}
+        <div className="hero-media">
+          <img
+            src={SITE_DATA.media.heroCoffee}
+            alt="Iced cold coffee and hot cappuccino served at dusk under warm string lights"
+            className="hero-photo"
+            width="720"
+            height="960"
+            fetchPriority="high"
+          />
+          <div className="hero-photo-caption">
+            <strong>Evenings from 6:00 PM</strong>
+            <span>Coffee · Comfort Food · 360° Turf</span>
+          </div>
         </div>
       </div>
     </section>

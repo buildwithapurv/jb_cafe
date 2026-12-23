@@ -1,10 +1,10 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import AboutSection from './components/AboutSection';
 import MenuSection from './components/MenuSection';
-import FacilitiesSection from './components/FacilitiesSection';
-import MediaSection from './components/MediaSection';
-import ReviewsSection from './components/ReviewsSection';
-import VisitAndBook from './components/VisitAndBook';
+import SpacesSection from './components/SpacesSection';
+import GalleryAndReviews from './components/GalleryAndReviews';
+import VisitSection from './components/VisitSection';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -16,11 +16,11 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
+        <AboutSection />
         <MenuSection />
-        <FacilitiesSection />
-        <MediaSection />
-        <ReviewsSection />
-        <VisitAndBook />
+        <SpacesSection />
+        <GalleryAndReviews />
+        <VisitSection />
       </main>
       <Footer />
     </div>

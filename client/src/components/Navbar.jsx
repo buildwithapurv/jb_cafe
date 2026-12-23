@@ -13,31 +13,23 @@ export default function Navbar() {
   }, []);
 
   const navItems = [
+    { href: '#about', label: 'Story' },
     { href: '#menu', label: 'Menu' },
-    { href: '#facilities', label: 'Facilities' },
-    { href: '#media', label: 'Photos & Videos' },
-    { href: '#reviews', label: 'Reviews' },
+    { href: '#spaces', label: 'Spaces' },
+    { href: '#gallery', label: 'Gallery' },
     { href: '#visit', label: 'Visit' },
   ];
 
   return (
-    <header className="site-header">
-      <div className="top-strip">
-        <div className="container top-strip-inner">
-          <span>{SITE_DATA.areaLine.toUpperCase()}</span>
-          <span className="strip-hide-mobile">{SITE_DATA.hours.short.toUpperCase()}</span>
-          <a href={SITE_DATA.contact.phoneHref}>{SITE_DATA.contact.phoneDisplay}</a>
-        </div>
-      </div>
-
+    <header className="navbar">
       <div className="container nav-inner">
         <a href="#top" className="brand" aria-label="JB Pavilion & Cafe home">
           <img
             src={SITE_DATA.logo}
-            alt="JB Pavilion — 360° Cricket Box & Cafe"
+            alt="JB Pavilion & Cafe"
             className="nav-logo"
-            width="160"
-            height="68"
+            width="136"
+            height="58"
           />
         </a>
 
@@ -47,44 +39,45 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
-          <a href="#inquire" className="btn btn-crimson btn-sm">
-            Book a Slot
-          </a>
         </nav>
 
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenuOpen((v) => !v)}
-        >
-          <span className={menuOpen ? 'bar open-top' : 'bar'} />
-          <span className={menuOpen ? 'bar open-mid' : 'bar'} />
-          <span className={menuOpen ? 'bar open-bot' : 'bar'} />
-        </button>
+        <div className="nav-right">
+          <a href="#inquire" className="btn btn-dark btn-sm">
+            Book a Slot
+          </a>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-drawer"
+            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span className={menuOpen ? 'line top open' : 'line top'} />
+            <span className={menuOpen ? 'line bot open' : 'line bot'} />
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
-        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile">
-          <div className="container mobile-nav-inner">
+        <nav id="mobile-drawer" className="mobile-drawer" aria-label="Mobile navigation">
+          <div className="container drawer-inner">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="mobile-nav-link"
+                className="drawer-link"
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
               </a>
             ))}
             <a
-              href="#inquire"
-              className="btn btn-crimson btn-block"
+              href={SITE_DATA.contact.phoneHref}
+              className="btn btn-dark btn-block"
               onClick={() => setMenuOpen(false)}
             >
-              Book a Slot
+              Call {SITE_DATA.contact.phoneDisplay}
             </a>
           </div>
         </nav>
