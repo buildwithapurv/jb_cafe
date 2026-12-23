@@ -1,0 +1,15 @@
+{
+  "name": "jb-pavilion-cafe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JB Pavilion & Cafe — Minimal, classic, fast static website (Budhel Bypass, Bhavnagar).",
+  "scripts": {
+    "install:all": "npm --prefix client install --silent --no-progress",
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "preview": "npm --prefix client run preview"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
