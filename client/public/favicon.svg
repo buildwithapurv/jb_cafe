@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#231C18" />
+  <rect width="64" height="64" rx="16" fill="#FBEB4E" stroke="#1D1D1B" stroke-width="4" />
   <text
     x="32"
     y="42"
     text-anchor="middle"
-    fill="#FBF9F5"
-    font-family="Georgia, serif"
-    font-size="28"
-    font-weight="600"
+    fill="#1D1D1B"
+    font-family="Arial Black, Arial, sans-serif"
+    font-size="25"
+    font-weight="900"
   >JB</text>
 </svg>

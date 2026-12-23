@@ -1,37 +1,37 @@
-// Single source of truth for JB Pavilion & Cafe.
-// Verified venue details, official menu prices & Google Maps attributes.
+// Verified JB Pavilion & Cafe data (Budhel Bypass, Bhavnagar).
 
 export const SITE_DATA = {
   name: 'JB Pavilion & Cafe',
-  subtitle: "Bhavnagar's 1st 360° Cricket Box & Cafe",
+  tagline: "Bhavnagar's 1st 360° Cricket Box & Cafe",
   logo: '/media/jb-logo.png',
-  areaLine: 'Budhel Bypass, Bhavnagar',
+  area: 'Budhel Bypass, Bhavnagar',
 
-  media: {
-    heroCoffee: '/media/hero-coffee.jpg',
-    arenaTurf: '/media/arena-turf.jpg',
-    vegSpread: '/media/veg-spread.jpg',
+  photos: {
+    aerial: '/media/jb-aerial.jpg',
+    entrance: '/media/jb-entrance.jpg',
+    crowd: '/media/jb-crowd.jpg',
+    umbrellas: '/media/jb-umbrellas.jpg',
+    overview: '/media/jb-overview.jpg',
   },
 
   address: {
     line1: 'Bhavnagar–Somnath Highway, Budhel Bypass Road',
     line2: 'Near Indian Oil Pump (IOCL) & Hotel Siddhivinayak, Budhel',
-    cityLine: 'Bhavnagar, Gujarat 364002',
+    city: 'Bhavnagar, Gujarat 364002',
     full: 'Bhavnagar–Somnath Highway, Budhel Bypass Road, near Indian Oil Pump & Hotel Siddhivinayak, Budhel, Bhavnagar, Gujarat 364002',
   },
-
-  coordinates: '21.6804° N, 72.1526° E',
 
   contact: {
     phoneDisplay: '+91 97376 67232',
     phoneHref: 'tel:+919737667232',
+    phone2Display: '+91 95869 17232',
+    phone2Href: 'tel:+919586917232',
     whatsappHref: 'https://wa.me/919737667232',
   },
 
   hours: {
-    short: 'Open daily from 6:00 PM',
-    range: '6:00 PM till late night',
-    note: 'Call ahead for late-night turf bookings.',
+    short: 'Daily · 6 PM – Late',
+    range: 'Open daily from 6:00 PM till late night',
   },
 
   links: {
@@ -43,73 +43,58 @@ export const SITE_DATA = {
     facebook: 'https://www.facebook.com/people/JB-Pavilion-Cafe/61573656161848/',
     justdial:
       'https://www.justdial.com/Bhavnagar/Jb-Pavilion-Cafe-Beside-Iocl-Pumpnear-Hotel-Siddhivinayak-Budhel/0278PX278-X278-250519191757-H3X1_BZDET',
-    cricketGround:
-      'https://cricketground.in/ground/jb-pavilion-cafe-budhel-gujarat-17482',
   },
 
-  stats: [
-    { value: '4.7 ★', label: 'Justdial · 120+ ratings' },
-    { value: '100%', label: 'Pure Vegetarian Kitchen' },
-    { value: '6 PM+', label: 'Open Till Late Night' },
-    { value: 'Free', label: 'On-Site Parking' },
+  marqueeItems: [
+    '360° Cricket Box',
+    'Pickleball',
+    'Volleyball',
+    'Pool Table',
+    'Indoor Games',
+    '100% Pure Veg',
+    'Rooftop Seating',
+    'Garden Lounge',
+    'Food Court',
+    "Children's Play Area",
+    'Free Parking',
+    'Google Pay',
   ],
 
-  // Curated signature cards shown on the homepage so the site feels airy & editorial
-  signatureMenu: [
+  introStats: [
+    { value: '4.7 / 5', label: 'Justdial · 120+ ratings' },
+    { value: '100%', label: 'Pure Vegetarian' },
+    { value: '15+', label: 'Menu Categories' },
+    { value: '6 PM+', label: 'Open Till Late' },
+  ],
+
+  menuBadges: [
+    '100% Pure Veg',
+    'Amul Cheese & Butter',
+    'Havmor Ice Cream & Cakes',
+    'Farali Specials on Festivals',
+  ],
+
+  // Color-coded category pills inspired by eatoutskg.gr's cuisines stage
+  menuCategories: [
     {
-      category: 'Coffee & Shakes',
-      description: 'Hot pours, chilled cold coffee, and thick ice cream shakes.',
+      id: 'pizza',
+      name: 'Pizza',
+      color: 'orange',
       items: [
-        { name: 'Cold Coffee', price: 100 },
-        { name: 'Cold Coffee With Ice Cream', price: 120 },
-        { name: 'Oreo Shake', price: 150 },
-        { name: 'Kit Kat Shake', price: 150 },
-      ],
-    },
-    {
-      category: 'Pizza & Garlic Bread',
-      description: 'Freshly baked vegetarian pizzas made with Amul cheese & butter.',
-      items: [
+        { name: 'Chocolate Cheese Pizza', price: 100 },
         { name: 'Margherita Pizza', price: 120 },
+        { name: 'Italian Pizza', price: 130 },
+        { name: 'Mexican Pizza', price: 130 },
         { name: 'Paneer Cheese Corn Pizza', price: 130 },
+        { name: 'Corn Capsicum Pizza', price: 140 },
         { name: 'Tandoori Pizza', price: 150 },
         { name: 'J.B. Special Pizza', price: 170 },
       ],
     },
     {
-      category: 'Sandwiches & Burgers',
-      description: 'Crisp grilled sandwiches, frankies, hot dogs & hearty burgers.',
-      items: [
-        { name: 'Veg. Cheese Grill Sandwich', price: 130 },
-        { name: 'Tandoori Paneer Grill', price: 170 },
-        { name: 'Double Tikki Burger', price: 150 },
-        { name: 'J.B. Special Frankie', price: 140 },
-      ],
-    },
-    {
-      category: 'Late-Night Comfort',
-      description: 'Hot Maggi, loaded fries, starters, noodles, pasta & rice.',
-      items: [
-        { name: 'J.B. Special Maggi', price: 120 },
-        { name: 'Loaded French Fries', price: 130 },
-        { name: 'Paneer Chilli Dry', price: 199 },
-        { name: 'Pink Sauce Pasta', price: 170 },
-      ],
-    },
-  ],
-
-  menuBadges: [
-    '100% Pure Vegetarian',
-    'Amul Cheese & Butter',
-    'Havmor Ice Cream & Cakes',
-    'Festival Farali Specials',
-  ],
-
-  // Complete official menu (revealed smoothly via "Explore Full Menu" drawer/panel)
-  menuCategories: [
-    {
       id: 'tea-coffee',
       name: 'Tea & Coffee',
+      color: 'brown',
       items: [
         { name: 'Tea', price: 20 },
         { name: 'Hot Boost', price: 30 },
@@ -123,19 +108,9 @@ export const SITE_DATA = {
       ],
     },
     {
-      id: 'snacks',
-      name: 'Snacks',
-      items: [
-        { name: 'Bread Butter', price: 40 },
-        { name: 'Bread Butter Jam', price: 70 },
-        { name: 'Butter Toaster', price: 70 },
-        { name: 'Cheese Jam Sandwich', price: 80 },
-        { name: 'Cheese Chutney Sandwich', price: 90 },
-      ],
-    },
-    {
       id: 'sandwich',
       name: 'Sandwich',
+      color: 'green',
       items: [
         { name: 'Pineapple Sandwich', price: 60 },
         { name: 'Chocolate Sandwich', price: 60 },
@@ -155,83 +130,9 @@ export const SITE_DATA = {
       ],
     },
     {
-      id: 'garlic-bread',
-      name: 'Garlic Bread',
-      items: [
-        { name: 'Cheese Garlic Bread', price: 80 },
-        { name: 'Sweet Corn Garlic Bread', price: 100 },
-        { name: 'Chilli Cheese Garlic Bread', price: 100 },
-        { name: 'Paneer Garlic Bread', price: 120 },
-        { name: 'Bruschetta Garlic Bread', price: 140 },
-        { name: 'Peri Peri Garlic Bread', price: 140 },
-      ],
-    },
-    {
-      id: 'pizza',
-      name: 'Pizza',
-      items: [
-        { name: 'Chocolate Cheese Pizza', price: 100 },
-        { name: 'Margherita Pizza', price: 120 },
-        { name: 'Italian Pizza', price: 130 },
-        { name: 'Mexican Pizza', price: 130 },
-        { name: 'Paneer Cheese Corn Pizza', price: 130 },
-        { name: 'Corn Capsicum Pizza', price: 140 },
-        { name: 'Tandoori Pizza', price: 150 },
-        { name: 'J.B. Special Pizza', price: 170 },
-      ],
-    },
-    {
-      id: 'burger',
-      name: 'Burger',
-      items: [
-        { name: 'Veg. Burger', price: 100 },
-        { name: 'Veg. Cheese Burger', price: 110 },
-        { name: 'Tandoori Burger', price: 140 },
-        { name: 'Double Tikki Burger', price: 150 },
-      ],
-    },
-    {
-      id: 'hot-dog',
-      name: 'Hot Dog',
-      items: [
-        { name: 'Veg. Hot Dog', price: 90 },
-        { name: 'Veg. Cheese Hot Dog', price: 130 },
-        { name: 'JB Special Hot Dog', price: 180 },
-      ],
-    },
-    {
-      id: 'frankie',
-      name: 'Frankie',
-      items: [
-        { name: 'Veg. Cheese Frankie', price: 100 },
-        { name: 'Schezwan Frankie', price: 100 },
-        { name: 'Tandoori Frankie', price: 120 },
-        { name: 'Italian Frankie', price: 120 },
-        { name: 'Cheese Chilli Corn Frankie', price: 120 },
-        { name: 'Juglee Frankie', price: 130 },
-        { name: 'J.B. Special Frankie', price: 140 },
-      ],
-    },
-    {
-      id: 'maggi',
-      name: 'Maggi',
-      items: [
-        { name: 'Plain Maggi', price: 50 },
-        { name: 'Butter Maggi', price: 60 },
-        { name: 'Cheese Maggi', price: 70 },
-        { name: 'Veg. Maggi', price: 70 },
-        { name: 'Veg. Cheese Maggi', price: 80 },
-        { name: 'Corn & Cheese Maggi', price: 80 },
-        { name: 'Hot Garlic Paste Maggi', price: 80 },
-        { name: 'Peri Peri Maggi', price: 90 },
-        { name: 'Salsa Maggi', price: 110 },
-        { name: 'J.B. Special Maggi', price: 120 },
-        { name: 'Maggi Bhel', price: 130 },
-      ],
-    },
-    {
       id: 'shake',
       name: 'Shake',
+      color: 'pink',
       items: [
         { name: 'Vanilla Shake', price: 120 },
         { name: 'Strawberry Shake', price: 130 },
@@ -248,18 +149,27 @@ export const SITE_DATA = {
       ],
     },
     {
-      id: 'french-fries',
-      name: 'French Fries',
+      id: 'maggi',
+      name: 'Maggi',
+      color: 'yellow',
       items: [
-        { name: 'Salted French Fries', price: 80 },
-        { name: 'Masala French Fries', price: 90 },
-        { name: 'Peri Peri French Fries', price: 100 },
-        { name: 'Loaded French Fries', price: 130 },
+        { name: 'Plain Maggi', price: 50 },
+        { name: 'Butter Maggi', price: 60 },
+        { name: 'Cheese Maggi', price: 70 },
+        { name: 'Veg. Maggi', price: 70 },
+        { name: 'Veg. Cheese Maggi', price: 80 },
+        { name: 'Corn & Cheese Maggi', price: 80 },
+        { name: 'Hot Garlic Paste Maggi', price: 80 },
+        { name: 'Peri Peri Maggi', price: 90 },
+        { name: 'Salsa Maggi', price: 110 },
+        { name: 'J.B. Special Maggi', price: 120 },
+        { name: 'Maggi Bhel', price: 130 },
       ],
     },
     {
       id: 'starter',
       name: 'Starter & Noodles',
+      color: 'orange',
       items: [
         { name: 'Manchurian Dry', price: 130 },
         { name: 'Hakka Noodles', price: 130 },
@@ -280,6 +190,7 @@ export const SITE_DATA = {
     {
       id: 'rice',
       name: 'Rice',
+      color: 'brown',
       items: [
         { name: 'Fried Rice', price: 120 },
         { name: 'Schezwan Rice', price: 130 },
@@ -296,6 +207,7 @@ export const SITE_DATA = {
     {
       id: 'pasta',
       name: 'Pasta',
+      color: 'yellow',
       items: [
         { name: 'Red Sauce Pasta', price: 140 },
         { name: 'Pink Sauce Pasta', price: 170 },
@@ -305,8 +217,80 @@ export const SITE_DATA = {
       ],
     },
     {
+      id: 'frankie',
+      name: 'Frankie',
+      color: 'green',
+      items: [
+        { name: 'Veg. Cheese Frankie', price: 100 },
+        { name: 'Schezwan Frankie', price: 100 },
+        { name: 'Tandoori Frankie', price: 120 },
+        { name: 'Italian Frankie', price: 120 },
+        { name: 'Cheese Chilli Corn Frankie', price: 120 },
+        { name: 'Juglee Frankie', price: 130 },
+        { name: 'J.B. Special Frankie', price: 140 },
+      ],
+    },
+    {
+      id: 'garlic-bread',
+      name: 'Garlic Bread',
+      color: 'pink',
+      items: [
+        { name: 'Cheese Garlic Bread', price: 80 },
+        { name: 'Sweet Corn Garlic Bread', price: 100 },
+        { name: 'Chilli Cheese Garlic Bread', price: 100 },
+        { name: 'Paneer Garlic Bread', price: 120 },
+        { name: 'Bruschetta Garlic Bread', price: 140 },
+        { name: 'Peri Peri Garlic Bread', price: 140 },
+      ],
+    },
+    {
+      id: 'burger',
+      name: 'Burger',
+      color: 'orange',
+      items: [
+        { name: 'Veg. Burger', price: 100 },
+        { name: 'Veg. Cheese Burger', price: 110 },
+        { name: 'Tandoori Burger', price: 140 },
+        { name: 'Double Tikki Burger', price: 150 },
+      ],
+    },
+    {
+      id: 'hot-dog',
+      name: 'Hot Dog',
+      color: 'yellow',
+      items: [
+        { name: 'Veg. Hot Dog', price: 90 },
+        { name: 'Veg. Cheese Hot Dog', price: 130 },
+        { name: 'JB Special Hot Dog', price: 180 },
+      ],
+    },
+    {
+      id: 'french-fries',
+      name: 'French Fries',
+      color: 'brown',
+      items: [
+        { name: 'Salted French Fries', price: 80 },
+        { name: 'Masala French Fries', price: 90 },
+        { name: 'Peri Peri French Fries', price: 100 },
+        { name: 'Loaded French Fries', price: 130 },
+      ],
+    },
+    {
+      id: 'snacks',
+      name: 'Snacks',
+      color: 'green',
+      items: [
+        { name: 'Bread Butter', price: 40 },
+        { name: 'Bread Butter Jam', price: 70 },
+        { name: 'Butter Toaster', price: 70 },
+        { name: 'Cheese Jam Sandwich', price: 80 },
+        { name: 'Cheese Chutney Sandwich', price: 90 },
+      ],
+    },
+    {
       id: 'soup-mocktail',
       name: 'Soup & Mocktail',
+      color: 'pink',
       items: [
         { name: 'Manchow Soup', price: 90 },
         { name: 'Fresh Lime Soda', price: 60 },
@@ -316,85 +300,47 @@ export const SITE_DATA = {
     },
   ],
 
-  spaces: [
-    {
-      title: 'Play & Compete',
-      subtitle: 'Sports & Games',
-      text: 'Floodlit 360° box cricket turf, pickleball, volleyball, pool table, and indoor games built for groups and local tournaments.',
-      tags: ['Cricket Box', 'Pickleball', 'Volleyball', 'Pool Table', 'Indoor Games'],
-    },
-    {
-      title: 'Sit Back & Unwind',
-      subtitle: 'Cafe, Rooftop & Garden',
-      text: 'Enjoy casual, quiet, trendy seating across our rooftop, garden, and outdoor food court — with dine-in, takeaway, delivery & table service.',
-      tags: ['Rooftop Seating', 'Outdoor Garden', 'Dine-in & Table Service', 'Takeaway & Delivery'],
-    },
-    {
-      title: 'Welcome for Everyone',
-      subtitle: 'Family, Comfort & Access',
-      text: "Designed for families, university students, solo diners, and groups with a children's play area, restroom, Google Pay, wheelchair access, and plenty of free parking.",
-      tags: ["Children's Play Area", 'Wheelchair Accessible', 'Free Parking Lot', 'Google Pay'],
-    },
+  activities: [
+    { name: '360° Cricket Box', note: 'Floodlit turf & local tournaments' },
+    { name: 'Pickleball', note: 'Quick rallies with friends' },
+    { name: 'Volleyball', note: 'Full squad evening matches' },
+    { name: 'Pool Table', note: 'Indoor game nights' },
+    { name: 'Indoor Games', note: 'Hangout classics' },
+    { name: 'Cafe & Food Court', note: '100% veg · Table service' },
+    { name: 'Garden & Rooftop', note: 'Open-air & quiet seating' },
+    { name: "Children's Play Area", note: 'Swings, slides & family zone' },
   ],
 
   amenityGroups: [
-    {
-      title: 'Accessibility',
-      items: ['Wheelchair-accessible car park', 'Wheelchair-accessible entrance', 'Wheelchair-accessible seating'],
-    },
-    {
-      title: 'Service Options',
-      items: ['Outdoor seating', 'Dine-in', 'Takeaway', 'Delivery'],
-    },
-    {
-      title: 'Highlights & Seating',
-      items: ['Rooftop seating', 'Sport', 'Solo dining', 'Seating', 'Table service'],
-    },
-    {
-      title: 'Offerings',
-      items: ['Coffee', 'Late-night food', 'Quick bite', 'Small plates', 'Vegetarian options only'],
-    },
-    {
-      title: 'Atmosphere & Crowd',
-      items: ['Casual', 'Quiet', 'Trendy', 'Family friendly', 'Groups', 'University students', 'Good for kids'],
-    },
-    {
-      title: 'Parking & Payments',
-      items: ['Free parking lot', 'Free street parking', 'On-site parking', 'Plenty of parking', 'Restroom', 'Google Pay'],
-    },
+    { title: 'Accessibility', items: ['Wheelchair-accessible car park', 'Wheelchair-accessible entrance', 'Wheelchair-accessible seating'] },
+    { title: 'Service Options', items: ['Outdoor seating', 'Dine-in', 'Takeaway', 'Delivery'] },
+    { title: 'Highlights & Dining', items: ['Rooftop seating', 'Sport', 'Solo dining', 'Seating', 'Table service'] },
+    { title: 'Offerings', items: ['Coffee', 'Late-night food', 'Quick bite', 'Small plates', 'Vegetarian options only'] },
+    { title: 'Atmosphere & Crowd', items: ['Casual', 'Quiet', 'Trendy', 'Family friendly', 'Groups', 'University students', 'Good for kids'] },
+    { title: 'Parking & Payments', items: ['Free parking lot', 'Free street parking', 'On-site parking', 'Plenty of parking', 'Restroom', 'Google Pay'] },
   ],
 
   ratings: [
-    { source: 'Justdial', score: '4.7', outOf: '/5', count: '120+ ratings', href: 'https://www.justdial.com/Bhavnagar/Jb-Pavilion-Cafe-Beside-Iocl-Pumpnear-Hotel-Siddhivinayak-Budhel/0278PX278-X278-250519191757-H3X1_BZDET' },
-    { source: 'Restaurant Guru', score: '3.9', outOf: '/5', count: '119 reviews', href: 'https://www.google.com/maps/place/JB+Pavilion+%26+Cafe/@21.6803933,72.1500494,17z/data=!3m1!4b1!4m6!3m5!1s0x395f5900566601f7:0x2d14c0bd5b2a4e03!8m2!3d21.6803933!4d72.1526243!16s%2Fg%2F11y7tzlgzz?hl=en_GB' },
-  ],
-
-  socialLinks: [
     {
-      title: 'Instagram Reels',
-      subtitle: '@jb_pavilion_and_cafe',
-      href: 'https://www.instagram.com/jb_pavilion_and_cafe/reels/',
-    },
-    {
-      title: 'Instagram Photos',
-      subtitle: 'Posts & Highlights',
-      href: 'https://www.instagram.com/jb_pavilion_and_cafe/?hl=en',
-    },
-    {
-      title: 'Facebook',
-      subtitle: 'JB Pavilion & Cafe',
-      href: 'https://www.facebook.com/people/JB-Pavilion-Cafe/61573656161848/',
-    },
-    {
-      title: 'Justdial Gallery',
-      subtitle: '15+ Photos & Reviews',
+      source: 'Justdial',
+      score: '4.7 / 5',
+      meta: '120+ ratings',
       href: 'https://www.justdial.com/Bhavnagar/Jb-Pavilion-Cafe-Beside-Iocl-Pumpnear-Hotel-Siddhivinayak-Budhel/0278PX278-X278-250519191757-H3X1_BZDET',
     },
     {
-      title: 'Google Maps',
-      subtitle: 'Photos, Reviews & Route',
+      source: 'Restaurant Guru',
+      score: '3.9 / 5',
+      meta: '119 reviews',
       href: 'https://www.google.com/maps/place/JB+Pavilion+%26+Cafe/@21.6803933,72.1500494,17z/data=!3m1!4b1!4m6!3m5!1s0x395f5900566601f7:0x2d14c0bd5b2a4e03!8m2!3d21.6803933!4d72.1526243!16s%2Fg%2F11y7tzlgzz?hl=en_GB',
     },
+  ],
+
+  socialLinks: [
+    { title: 'Instagram Reels', meta: 'Turf & cafe videos', href: 'https://www.instagram.com/jb_pavilion_and_cafe/reels/' },
+    { title: 'Instagram', meta: '@jb_pavilion_and_cafe', href: 'https://www.instagram.com/jb_pavilion_and_cafe/?hl=en' },
+    { title: 'Facebook', meta: 'JB Pavilion & Cafe', href: 'https://www.facebook.com/people/JB-Pavilion-Cafe/61573656161848/' },
+    { title: 'Justdial Photos', meta: '15+ real photos', href: 'https://www.justdial.com/Bhavnagar/Jb-Pavilion-Cafe-Beside-Iocl-Pumpnear-Hotel-Siddhivinayak-Budhel/0278PX278-X278-250519191757-H3X1_BZDET' },
+    { title: 'Google Maps', meta: 'Photos, reviews & route', href: 'https://www.google.com/maps/place/JB+Pavilion+%26+Cafe/@21.6803933,72.1500494,17z/data=!3m1!4b1!4m6!3m5!1s0x395f5900566601f7:0x2d14c0bd5b2a4e03!8m2!3d21.6803933!4d72.1526243!16s%2Fg%2F11y7tzlgzz?hl=en_GB' },
   ],
 
   purposes: [

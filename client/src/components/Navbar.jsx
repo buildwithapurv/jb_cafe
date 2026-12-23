@@ -5,83 +5,83 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth > 820) setMenuOpen(false);
+    if (!menuOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
     };
-    window.addEventListener('resize', onResize, { passive: true });
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
 
-  const navItems = [
-    { href: '#about', label: 'Story' },
-    { href: '#menu', label: 'Menu' },
-    { href: '#spaces', label: 'Spaces' },
-    { href: '#gallery', label: 'Gallery' },
-    { href: '#visit', label: 'Visit' },
+  const items = [
+    { href: '#intro', label: 'The Vibe', bg: '#FFC6CE' },
+    { href: '#menu', label: 'Menu Stage', bg: '#FBEB4E' },
+    { href: '#sports', label: 'Sports & Spaces', bg: '#44CA8B' },
+    { href: '#reviews', label: 'Photos & Reviews', bg: '#FE5A2D' },
+    { href: '#visit', label: 'Visit & Book', bg: '#FEFCEB' },
   ];
 
   return (
-    <header className="navbar">
-      <div className="container nav-inner">
-        <a href="#top" className="brand" aria-label="JB Pavilion & Cafe home">
-          <img
-            src={SITE_DATA.logo}
-            alt="JB Pavilion & Cafe"
-            className="nav-logo"
-            width="136"
-            height="58"
-          />
-        </a>
-
-        <nav className="nav-links" aria-label="Primary">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="nav-right">
-          <a href="#inquire" className="btn btn-dark btn-sm">
-            Book a Slot
+    <>
+      <header className="navbar">
+        <div className="container nav-inner">
+          <a href="#top" className="brand-chip" aria-label="JB Pavilion & Cafe home">
+            <img
+              src={SITE_DATA.logo}
+              alt="JB Pavilion & Cafe"
+              className="nav-logo"
+              width="126"
+              height="54"
+            />
           </a>
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-drawer"
-            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <span className={menuOpen ? 'line top open' : 'line top'} />
-            <span className={menuOpen ? 'line bot open' : 'line bot'} />
-          </button>
+
+          <div className="nav-actions">
+            <a href="#inquire" className="btn-pill btn-orange">
+              Book Slot +
+            </a>
+            <button
+              type="button"
+              className="btn-pill btn-ink"
+              aria-expanded={menuOpen}
+              aria-controls="site-menu-overlay"
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? 'Close ×' : 'Menu'}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       {menuOpen && (
-        <nav id="mobile-drawer" className="mobile-drawer" aria-label="Mobile navigation">
-          <div className="container drawer-inner">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="drawer-link"
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href={SITE_DATA.contact.phoneHref}
-              className="btn btn-dark btn-block"
-              onClick={() => setMenuOpen(false)}
-            >
-              Call {SITE_DATA.contact.phoneDisplay}
-            </a>
+        <div id="site-menu-overlay" className="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation">
+          <div className="container overlay-inner">
+            <ul className="overlay-list">
+              {items.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="overlay-link"
+                    style={{ '--hover-bg': item.bg }}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <span>{item.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="overlay-foot">
+              <a href={SITE_DATA.contact.phoneHref}>{SITE_DATA.contact.phoneDisplay}</a>
+              <span>{SITE_DATA.hours.short}</span>
+              <span>{SITE_DATA.area}</span>
+            </div>
           </div>
-        </nav>
+        </div>
       )}
-    </header>
+    </>
   );
 }

@@ -10,13 +10,13 @@ const INITIAL = {
   message: '',
 };
 
-function makeMessage(form) {
+function makeMsg(form) {
   const lines = [
     'Hello JB Pavilion & Cafe,',
     '',
     `Name: ${form.name.trim()}`,
     `Phone: ${form.phone.trim()}`,
-    `Booking: ${form.purpose}`,
+    `For: ${form.purpose}`,
   ];
   if (form.preferredDate) lines.push(`Date: ${form.preferredDate}`);
   if (form.preferredTime) lines.push(`Time: ${form.preferredTime}`);
@@ -24,10 +24,10 @@ function makeMessage(form) {
   return lines.join('\n');
 }
 
-export default function VisitSection() {
+export default function VisitBand() {
   const [form, setForm] = useState(INITIAL);
   const [status, setStatus] = useState(null);
-  const [copiedAddr, setCopiedAddr] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -45,78 +45,75 @@ export default function VisitSection() {
       setStatus({ type: 'err', text: 'Please enter a valid 10-digit mobile number.' });
       return;
     }
-    const url = `${SITE_DATA.contact.whatsappHref}?text=${encodeURIComponent(makeMessage(form))}`;
+    const url = `${SITE_DATA.contact.whatsappHref}?text=${encodeURIComponent(makeMsg(form))}`;
     window.open(url, '_blank', 'noopener,noreferrer');
-    setStatus({ type: 'ok', text: 'Opening WhatsApp with your request ready.', url });
+    setStatus({ type: 'ok', text: 'Opening WhatsApp with your message ready.', url });
   }
 
   async function copyAddress() {
     try {
       await navigator.clipboard.writeText(SITE_DATA.address.full);
-      setCopiedAddr(true);
-      setTimeout(() => setCopiedAddr(false), 2000);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      setCopiedAddr(false);
+      setCopied(false);
     }
   }
 
   return (
-    <section id="visit" className="section visit-section" aria-labelledby="visit-heading">
+    <section id="visit" className="cream-band visit-band" aria-labelledby="visit-heading">
       <div className="container visit-grid">
-        <div className="visit-info">
-          <p className="eyebrow light">Visit Us</p>
-          <h2 id="visit-heading" className="section-title light">
-            Drop by any evening after six.
+        <div>
+          <p className="band-eyebrow">Visit Us</p>
+          <h2 id="visit-heading" className="band-title">
+            Pull Up After Six.
           </h2>
-          <p className="body-lead light">
-            Easy to reach on the Bhavnagar–Somnath Highway with plenty of free on-site
-            parking and wheelchair access.
-          </p>
 
-          <div className="info-rows">
-            <div className="info-row">
+          <div className="visit-rows">
+            <div>
               <span>Address</span>
               <p>
                 {SITE_DATA.address.line1}
                 <br />
                 {SITE_DATA.address.line2}
                 <br />
-                {SITE_DATA.address.cityLine}
+                {SITE_DATA.address.city}
               </p>
-              <div className="info-actions">
+              <div className="visit-links">
                 <a href={SITE_DATA.links.googleMaps} target="_blank" rel="noopener noreferrer">
-                  Get directions ↗
+                  Google Maps ↗
                 </a>
                 <button type="button" onClick={copyAddress}>
-                  {copiedAddr ? 'Copied!' : 'Copy address'}
+                  {copied ? 'Copied!' : 'Copy address'}
                 </button>
               </div>
             </div>
 
-            <div className="info-row">
+            <div>
               <span>Hours</span>
               <p>{SITE_DATA.hours.range}</p>
             </div>
 
-            <div className="info-row">
+            <div>
               <span>Call &amp; Payments</span>
-              <p>
-                <a href={SITE_DATA.contact.phoneHref} className="phone-big">
+              <div className="phone-stack">
+                <a href={SITE_DATA.contact.phoneHref} className="big-num">
                   {SITE_DATA.contact.phoneDisplay}
                 </a>
-              </p>
-              <small>Google Pay accepted · On-site parking free</small>
+                <a href={SITE_DATA.contact.phone2Href} className="big-num secondary">
+                  {SITE_DATA.contact.phone2Display}
+                </a>
+              </div>
+              <p className="sm-note">Google Pay accepted · Plenty of free parking</p>
             </div>
           </div>
         </div>
 
-        <div id="inquire" className="booking-card">
-          <h3>Reserve a slot or table</h3>
-          <p className="booking-sub">
-            Pick your activity and time window — we&apos;ll confirm on WhatsApp.
-          </p>
+        <div id="inquire" className="book-sticker">
+          <h3>Reserve a Slot or Table</h3>
+          <p>Sends straight to our WhatsApp.</p>
 
-          <form onSubmit={handleSubmit} className="booking-form" noValidate>
+          <form onSubmit={handleSubmit} className="b-form" noValidate>
             <div className="two-col">
               <label className="field">
                 <span>Name</span>
@@ -163,10 +160,10 @@ export default function VisitSection() {
             </div>
 
             <label className="field">
-              <span>Time Window</span>
+              <span>Preferred Window</span>
               <select name="preferredTime" value={form.preferredTime} onChange={handleChange}>
-                {SITE_DATA.timeSlots.map((slot) => (
-                  <option key={slot} value={slot}>{slot}</option>
+                {SITE_DATA.timeSlots.map((s) => (
+                  <option key={s} value={s}>{s}</option>
                 ))}
               </select>
             </label>
@@ -183,7 +180,7 @@ export default function VisitSection() {
             </label>
 
             {status && (
-              <div className={status.type === 'ok' ? 'form-note ok' : 'form-note err'} role="status">
+              <div className={status.type === 'ok' ? 'msg ok' : 'msg err'} role="status">
                 {status.text}{' '}
                 {status.url && (
                   <a href={status.url} target="_blank" rel="noopener noreferrer">
@@ -193,8 +190,8 @@ export default function VisitSection() {
               </div>
             )}
 
-            <button type="submit" className="btn btn-accent btn-block">
-              Send on WhatsApp
+            <button type="submit" className="btn-pill btn-yellow btn-block btn-lg">
+              Send on WhatsApp →
             </button>
           </form>
         </div>

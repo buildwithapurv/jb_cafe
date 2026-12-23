@@ -2,52 +2,66 @@ import { SITE_DATA } from '../data/siteData';
 
 export default function Hero() {
   return (
-    <section id="top" className="hero">
-      <div className="container hero-grid">
-        <div className="hero-content">
-          <p className="hero-eyebrow">Budhel Bypass · Bhavnagar</p>
+    <section id="top" className="hero-band">
+      <div className="container hero-inner">
+        <div className="hero-copy">
+          <p className="hero-eyebrow">{SITE_DATA.area} · {SITE_DATA.hours.short}</p>
           <h1 className="hero-title">
-            Good coffee.
+            PLAY HARD.
             <br />
-            Late-night cricket.
-            <br />
-            <em>Better company.</em>
+            EAT WELL.
           </h1>
-          <p className="hero-desc">
-            Bhavnagar&apos;s first 360° floodlit cricket box &amp; 100% vegetarian
-            cafe — a warm evening hangout with garden and rooftop seating, games
-            for every group, and space for kids to play.
+          <p className="hero-sub">
+            Bhavnagar&apos;s 1st 360° floodlit cricket box &amp; 100% vegetarian cafe.
           </p>
-
-          <div className="hero-cta-row">
-            <a href="#menu" className="btn btn-dark">
-              Explore Menu
+          <div className="hero-btns">
+            <a href="#menu" className="btn-pill btn-ink btn-lg">
+              Explore Menu +
             </a>
-            <a href="#inquire" className="btn btn-soft">
-              Reserve a Slot
+            <a href="#inquire" className="btn-pill btn-cream btn-lg">
+              Reserve a Slot →
             </a>
-          </div>
-
-          <div className="hero-meta">
-            <span>{SITE_DATA.hours.short}</span>
-            <span className="dot" aria-hidden="true">•</span>
-            <a href={SITE_DATA.contact.phoneHref}>{SITE_DATA.contact.phoneDisplay}</a>
           </div>
         </div>
 
-        <div className="hero-media">
-          <img
-            src={SITE_DATA.media.heroCoffee}
-            alt="Iced cold coffee and hot cappuccino served at dusk under warm string lights"
-            className="hero-photo"
-            width="720"
-            height="960"
-            fetchPriority="high"
-          />
-          <div className="hero-photo-caption">
-            <strong>Evenings from 6:00 PM</strong>
-            <span>Coffee · Comfort Food · 360° Turf</span>
+        {/* Sticker-style framed real photography collage inspired by eatoutskg.gr */}
+        <div className="hero-stickers">
+          <figure className="sticker sticker-main">
+            <img
+              src={SITE_DATA.photos.aerial}
+              alt="Aerial night view of JB Pavilion & Cafe showing the circular 360° box cricket turf, two pickleball courts, and illuminated cafe seating"
+              fetchPriority="high"
+            />
+            <figcaption>360° Turf · Pickleball · Cafe</figcaption>
+          </figure>
+          <div className="sticker-sub-row">
+            <figure className="sticker sticker-sub">
+              <img
+                src={SITE_DATA.photos.entrance}
+                alt="Illuminated JB Pavilion & Cafe entrance light tunnel at night"
+              />
+              <figcaption>Entrance Tunnel</figcaption>
+            </figure>
+            <figure className="sticker sticker-sub">
+              <img
+                src={SITE_DATA.photos.crowd}
+                alt="Guests enjoying outdoor evening seating at JB Pavilion & Cafe"
+              />
+              <figcaption>Live Evening Vibe</figcaption>
+            </figure>
           </div>
+        </div>
+      </div>
+
+      {/* Playful Ink Marquee */}
+      <div className="marquee" aria-label="Highlights">
+        <div className="marquee-track">
+          {[...SITE_DATA.marqueeItems, ...SITE_DATA.marqueeItems].map((item, i) => (
+            <span key={`${item}-${i}`} className="marquee-item">
+              <span className="m-star" aria-hidden="true">★</span>
+              {item}
+            </span>
+          ))}
         </div>
       </div>
     </section>
